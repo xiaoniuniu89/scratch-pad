@@ -1,8 +1,10 @@
 import * as readline from 'readline';
 import { chat } from './openai-client';
+import { toolDefinitions } from './toolDefinitions';
+import type { ChatMessageArray } from './types';
 
 // System message + message history
-const messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }> = [
+const messages: ChatMessageArray = [
   { role: 'system', content: 'You are a helpful assistant. Keep responses clear and friendly.' }
 ];
 
@@ -16,7 +18,7 @@ const rl = readline.createInterface({
 });
 
 // Function to keep only recent messages
-function trimMemory() {
+function trimMemory(): void {
   // Keep system message (first one) + last MAX_MESSAGES messages
   if (messages.length > MAX_MESSAGES + 1) {
     const systemMessage = messages[0];
@@ -29,7 +31,7 @@ function trimMemory() {
 }
 
 // Main chat loop
-async function chatLoop() {
+async function chatLoop(): Promise<void> {
   rl.question('You: ', async (input) => {
     if (input.toLowerCase() === 'exit') {
       console.log('👋 Goodbye!');

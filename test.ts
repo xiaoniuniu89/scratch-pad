@@ -1,8 +1,11 @@
-import { chat } from './openai-client';
+import { getDadJoke } from './tools';
 
-async function test() {
-  const response = await chat('Hello! What can you help me with?');
-  console.log('AI:', response);
-}
+console.log('Fetching a dad joke...\n');
 
-test();
+getDadJoke()
+  .then((joke: string | number) => {
+    console.log('🎭 ' + joke);
+  })
+  .catch((error: unknown) => {
+    console.error('Error:', error);
+  });
